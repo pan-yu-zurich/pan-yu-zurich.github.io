@@ -232,6 +232,8 @@
     gap: 10px 20px; align-items: baseline; text-align: left;
   }
   .news .talk-list .venue { margin-top: 0; }
+  .news .talk-list a { border-bottom: 1px solid var(--rule); transition: color 160ms ease, border-color 160ms ease; }
+  .news .talk-list a:hover { color: var(--accent); border-bottom-color: var(--accent); }
   .news .talk-list .date {
     font-family: var(--sans); font-size: 11px; font-weight: 600;
     letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted);
@@ -472,9 +474,9 @@
       </div>
     </div>
     <nav>
-      <a href="#" class="active" data-nav="home">About</a>
-      <a href="#" data-nav="research">Research</a>
-      <a href="#" data-nav="teaching">Teaching</a>
+      <a href="#home" class="active" data-nav="home">About</a>
+      <a href="#research" data-nav="research">Research</a>
+      <a href="#teaching" data-nav="teaching">Teaching</a>
     </nav>
   </div>
 </header>
@@ -527,26 +529,15 @@ function renderHome() {
           </p>
           <p>
             I earned my Ph.D. in Management and Economics from the University of
-            Zurich in November 2024. Prior to my doctoral studies, I worked as a
-            short-term consultant at the World Bank and as a research assistant at
-            ETH Zurich.
+            Zurich in November 2024. Previously, I worked as a short-term
+            consultant at the World Bank and as a research assistant at ETH
+            Zurich.
           </p>
           <div class="links">
             <a class="link" href="https://scholar.google.com/citations?user=kzVe9IYAAAAJ&amp;hl=en&amp;oi=sra" target="_blank" rel="noopener">Google Scholar</a>
             <a class="link" href="https://www.linkedin.com/in/pan-sports-econ" target="_blank" rel="noopener">LinkedIn</a>
             <a class="link" href="mailto:yu.pan@business.uzh.ch">Email</a>
           </div>
-        </div>
-      </section>
-
-      <section class="news upcoming">
-        <div class="kicker">Talks — November 2026</div>
-        <div class="talk-list">
-          <span class="date">10 Nov</span><span class="venue">University of Lausanne, Institute of Sports Sciences Seminar</span>
-          <span class="date">20 Nov</span><span class="venue">Beijing Foreign Studies University, International Business School Seminar</span>
-          <span class="date">21 Nov</span><span class="venue">6th Camphor Sports Economics Forum, Beijing Sport University</span>
-          <span class="date">22 Nov</span><span class="venue">China Young Economists Forum, Central University of Finance and Economics</span>
-          <span class="date">25 Nov</span><span class="venue">Peking University, School of Economics, Digital Economy Workshop</span>
         </div>
       </section>
 
@@ -561,10 +552,16 @@ function renderHome() {
       </section>
 
       <section class="news upcoming">
-        <div class="kicker">Recent Conferences — 2026</div>
-        <div class="lead">“Can AI Bridge the Gender Gap in Sports? Evidence from YouTube and Online Experiments”</div>
-        <div class="venue"><a class="link" href="https://www.crsa.uzh.ch/en/research/conferences/ESEA2026.html" target="_blank" rel="noopener">17th ESEA Conference on Sport Economics</a></div>
-        <div class="venue"><a class="link" href="https://www.easm2026.com/" target="_blank" rel="noopener">34th European Association for Sport Management Conference</a></div>
+        <div class="kicker">Recent Talks — 2026</div>
+        <div class="talk-list">
+          <span class="date">25 Nov</span><span class="venue">Peking University, School of Economics, Digital Economy Workshop</span>
+          <span class="date">22 Nov</span><span class="venue">China Young Economists Forum, Central University of Finance and Economics</span>
+          <span class="date">21 Nov</span><span class="venue">6th Camphor Sports Economics Forum, Beijing Sport University</span>
+          <span class="date">20 Nov</span><span class="venue">Beijing Foreign Studies University, International Business School Seminar</span>
+          <span class="date">10 Nov</span><span class="venue">University of Lausanne, Institute of Sports Sciences Seminar</span>
+          <span class="date">16 Sep</span><span class="venue"><a href="https://www.easm2026.com/" target="_blank" rel="noopener">34th European Association for Sport Management Conference</a></span>
+          <span class="date">20 Aug</span><span class="venue"><a href="https://www.crsa.uzh.ch/en/research/conferences/ESEA2026.html" target="_blank" rel="noopener">17th ESEA Conference on Sport Economics</a></span>
+        </div>
       </section>
     </div>
   `;
@@ -613,7 +610,7 @@ function renderResearch() {
         { name: 'IdEP Junior Seminar, Università della Svizzera italiana', year: '2025', by: 'Luca', url: 'https://www.eco.usi.ch/en/node/9903' },
         { name: 'Brown Bag Seminar, University of Milan', year: '2024', by: 'Luca', url: 'https://demm.unimi.it/en/events/brown-bag-seminar-luca-bagnato-universita-di-milano' },
         { name: 'Economic History Society Annual Conference', year: '2024', by: 'Luca', url: 'https://ehs.org.uk/conference/ehs-annual-conference-2024-provisional-programme/' },
-        { name: '15th European Historical Economics Society Conference', year: '2023', by: 'Luca', url: 'https://ehes.org/conferences/ehes2023/EHES_2023_program.pdf' },
+        { name: '15th European Historical Economics Society Conference', year: '2023', by: 'Luca', url: 'https://www.wu.ac.at/fileadmin/wu/d/i/geschichte/Workshops_Fotos/2023_EHES/Webseite_Programmheft_2023_08_31.pdf' },
         { name: 'EEA-ESEM Congress', year: '2023', by: 'Luca', url: 'https://eea-esem-congresses.org/node/85503' },
         { name: '2nd SASCA PhD Conference', year: '2022', by: 'Miriam', url: 'https://www.unive.it/web/fileadmin/user_upload/eventi/SasCa/doc/Programma_SASCA_2022.pdf' },
       ],
@@ -622,7 +619,7 @@ function renderResearch() {
       title: 'Can AI Bridge the Gender Gap in Sports? Evidence from YouTube and Online Experiments',
       authors: 'Yu Pan, Laurel Walzak, Carlos Gomez-Gonzalez, Helmut M. Dietl',
       talks: [
-        { name: 'Peking University, School of Economics, Digital Economy Workshop', year: '2026', scheduled: true },
+        { name: 'Peking University, School of Economics, Digital Economy Workshop', year: '2026' },
         { name: 'University of Lausanne, Institute of Sports Sciences Seminar', year: '2026', url: 'https://www.unil.ch/events/en/1793111055263' },
         { name: '34th European Association for Sport Management Conference', year: '2026', url: 'https://www.easm2026.com/sites/default/files/2026-09/program-16.9-3.pdf' },
         { name: '17th ESEA Conference on Sport Economics', year: '2026', url: 'https://www.crsa.uzh.ch/dam/jcr:d92c31af-526a-4601-912c-e95b070bde12/ESEA_Conference_2026_Zurich_Program.pdf' },
@@ -632,8 +629,8 @@ function renderResearch() {
       title: 'Why Does Imported Talent Hold the Central Roles in China, but Not in Japan or Korea?',
       authors: 'Yu Pan, Marco Henriques Pereira',
       talks: [
-        { name: 'China Young Economists Forum, Central University of Finance and Economics', year: '2026', scheduled: true },
-        { name: '6th Camphor Sports Economics Forum, Beijing Sport University', year: '2026', scheduled: true },
+        { name: 'China Young Economists Forum, Central University of Finance and Economics', year: '2026' },
+        { name: '6th Camphor Sports Economics Forum, Beijing Sport University', year: '2026' },
         { name: 'AMD Publishing and Paper Development Workshop', year: '2025', url: 'https://www.aom.org/event/amd-publishing-and-paper-development-workshop-zurich-switzerland/' },
         { name: '16th ESEA Conference on Sport Economics', year: '2025', url: 'https://www.uibk.ac.at/media/filer_public/c2/29/c229fe28-dbdb-4b6b-8696-0441d0f83bf5/esea_innsbruck_2025_book_of_abstract.pdf' },
         { name: '2nd Workshop on Sports, Economics, and Natural Experiments', year: '2025', url: 'https://www.crsa.uzh.ch/dam/jcr:37dffd84-ea9e-488c-b092-80f369073b63/SENE_Workshop_2025_Program_Zurich.pdf' },
@@ -671,7 +668,7 @@ function renderResearch() {
     'Jingwen Yu': 'https://ibs.bfsu.edu.cn/en/info/3202/1831.htm',
     'Yoshio Kamijo': 'https://sites.google.com/site/yoshiokamijo/',
     'Shohei Yamamoto': 'https://shohei-yamamoto.com/',
-    'Laurel Walzak': 'https://www.torontomu.ca/rta/about/rta-faculty/laurel-walzak/',
+    'Laurel Walzak': 'https://experts.torontomu.ca/laurel-walzak',
     'Johannes Luger': 'https://www.business.uzh.ch/en/research/professorships/evidence-based-strategic-management/team/Chairholder/professor.html',
   };
 
@@ -753,7 +750,8 @@ function renderTeaching() {
     { term: 'Spring & Fall 2025, Fall 2026', title: 'Current Socio-Economic Issues and Challenges in Sports', role: 'Invited Lecture · University of Lausanne' },
   ];
   const theses = [
-    'Sebastian Lutz', 'Yihao Bian', 'Lin Qing', 'Zhaosong Li', 'Sarujan Beemsing', 'Lorenzo Falliti',
+    { level: 'Master’s Theses', names: ['Sebastian Lutz', 'Yihao Bian', 'Lin Qing', 'Zhaosong Li', 'Sarujan Beemsing'] },
+    { level: 'Bachelor’s Thesis', names: ['Lorenzo Falliti'] },
   ];
 
   return `
@@ -796,19 +794,25 @@ function renderTeaching() {
       </section>
 
       <div class="group-heading">
-        <h3>Master Theses Supervised</h3>
+        <h3>Thesis Supervision</h3>
         <div class="ornament"><div class="line"></div><div class="dot"></div><div class="line"></div></div>
       </div>
       <section style="padding:56px 0 96px; text-align:center">
-        <div style="max-width:860px; margin:0 auto; font-size:20px; line-height:2; color:var(--ink)">
-          ${theses.map(n => `<span style="white-space:nowrap">${n}</span>`).join(' <span style="color:var(--muted); margin:0 12px">·</span> ')}
+        <div style="max-width:860px; margin:0 auto; display:grid; gap:28px">
+          ${theses.map(t => `
+            <div class="teach-card">
+              <div class="term">${t.level}</div>
+              <div style="font-size:20px; line-height:2; color:var(--ink)">
+                ${t.names.map(n => `<span style="white-space:nowrap">${n}</span>`).join(' <span style="color:var(--muted); margin:0 12px">·</span> ')}
+              </div>
+            </div>
+          `).join('')}
         </div>
       </section>
     </div>
   `;
 }
 
-// ─────────── Router (unchanged from original) ───────────
 // Working papers: show or hide the conferences a paper was presented at.
 function toggleTalks(btn) {
   const open = btn.getAttribute('aria-expanded') !== 'true';
@@ -816,24 +820,23 @@ function toggleTalks(btn) {
   document.getElementById(btn.getAttribute('aria-controls')).hidden = !open;
 }
 
+// ─────────── Router ───────────
+// Every page has its own address (#home, #research, #teaching), so the browser's Back button moves between pages.
 function go(page) {
   const app = document.getElementById('app');
-  const render = PAGES[page] || PAGES.home;
 
   app.style.transition = 'opacity 200ms ease, transform 200ms ease';
   app.style.opacity = '0';
   app.style.transform = 'translateY(4px)';
 
   setTimeout(() => {
-    app.innerHTML = render();
+    app.innerHTML = PAGES[page]();
 
     document.querySelectorAll('header nav a').forEach(a => {
       a.classList.toggle('active', a.dataset.nav === page);
     });
 
-    history.replaceState(null, '', page === 'home' ? '#' : '#' + page);
     window.scrollTo(0, 0);
-    wireNav();
 
     requestAnimationFrame(() => {
       app.style.opacity = '1';
@@ -842,17 +845,13 @@ function go(page) {
   }, 200);
 }
 
-function wireNav() {
-  document.querySelectorAll('a[data-nav]').forEach(a => {
-    a.onclick = (e) => {
-      e.preventDefault();
-      go(a.dataset.nav);
-    };
-  });
+function currentPage() {
+  const page = location.hash.slice(1);
+  return PAGES[page] ? page : 'home';
 }
 
-const initial = (location.hash || '').replace('#', '') || 'home';
-go(PAGES[initial] ? initial : 'home');
+window.addEventListener('hashchange', () => go(currentPage()));
+go(currentPage());
 </script>
 </body>
 </html>
