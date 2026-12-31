@@ -41,7 +41,7 @@
 <style>
 :root{
   --ink:#141414; --muted:#6A6A6A; --hair:rgba(0,0,0,.18);
-  --pad:min(20px,4.9vw); --ph:100vw; --small:15px; --cat:min(70vw,310px);
+  --pad:min(20px,4.9vw); --ph:100vw; --small:15px; --cat:min(70vw,310px); --lie:min(54vw,240px); --air:48px;
   --big:calc((100vw - 2*var(--pad))/8.96);
   --serif:"Newsreader",Georgia,"Times New Roman",serif; --sans:"Inter","Helvetica Neue",Arial,sans-serif;
 }
@@ -75,13 +75,15 @@ header.site nav{display:flex;gap:26px} header.site a{white-space:nowrap;padding:
 /* page */
 section.wrap{padding-top:64px} .row+.row{margin-top:30px}
 .sub main{padding-top:72px} .sub section.wrap:first-of-type{padding-top:52px}
-footer.site{margin:72px var(--pad) 0;padding:20px 0 28px;color:var(--muted)} footer.site span{display:block}
+footer.site span{display:block}
 .me{width:var(--ph);height:var(--ph)}
 /* phones: the two cats together above the address. Wider windows: one at each edge, the talks between them.
    They sit behind the last line; only a paw and the tail hang over it, so the line is drawn once more in front of the rest */
 .end .talks{margin-bottom:52px}
 .cat{position:relative;z-index:2;height:auto;width:var(--cat);margin:0 0 calc(var(--cat)*-.2238) auto} .cat.b{display:none}
-.home footer.site{position:relative;margin:0;padding-left:var(--pad);padding-right:var(--pad);background:#fff;border-top:1px solid var(--ink)}
+/* Research and Teaching: one cat each, reaching in from the edge of the window */
+.lie{position:relative;z-index:2;width:var(--lie);height:auto;margin:var(--air) 0 calc(var(--lie)*-0.0605) auto} .lie.l{margin:var(--air) auto calc(var(--lie)*-0.025) 0}
+footer.site{position:relative;padding:20px var(--pad) 28px;color:var(--muted);background:#fff;border-top:1px solid var(--ink)}
 .home footer.site::before,.home footer.site::after{content:"";position:absolute;z-index:3;top:-1px;height:6px;background:#fff;border-top:1px solid var(--ink)}
 .home footer.site::before{right:calc(var(--pad) + var(--cat)*.41);width:calc(var(--cat)*.59)} .home footer.site::after{right:calc(var(--pad) + var(--cat)*.138);width:calc(var(--cat)*.046)}
 
@@ -93,8 +95,8 @@ footer.site{margin:72px var(--pad) 0;padding:20px 0 28px;color:var(--muted)} foo
 @media(min-width:700px){
   :root{--u:min(1vw,calc(12.96px + .1vw),16.8px);--side:calc((100vw - 100*var(--u))/2);--pad:max(28px,calc(4.6*var(--u)));--edge:calc(var(--side) + var(--pad));--top:min(var(--pad),6.2vh);
     --ph:max(300px,min(calc(35*var(--u)),calc(100vh - 2*var(--top) - max(245px,17*var(--u)))));--big:min(calc(5.1*var(--u)),calc((100*var(--u) - var(--ph) - 2*var(--pad))/9.4),calc((var(--ph) - 70px)/3.3));
-    --small:max(15px,calc(.6*var(--u) + 7.5px));--cat:max(120px,calc(15.6*var(--u)));--gap:max(24px,calc(3.9*var(--u)));--mid:min(calc(var(--small)*41.5),calc(100*var(--u) - 1.7608*var(--cat) - 2*var(--gap)));--in:calc((100*var(--u) - var(--mid))/2 + var(--cat)*.12 - var(--pad))}
-  .wrap,header.site,.home footer.site{padding-left:var(--edge);padding-right:var(--edge)}
+    --small:max(15px,calc(.6*var(--u) + 7.5px));--cat:max(120px,calc(15.6*var(--u))); --lie:max(200px,calc(20.5*var(--u))); --air:max(44px,calc(3.6*var(--u)));--gap:max(24px,calc(3.9*var(--u)));--mid:min(calc(var(--small)*41.5),calc(100*var(--u) - 1.7608*var(--cat) - 2*var(--gap)));--in:calc((100*var(--u) - var(--mid))/2 + var(--cat)*.12 - var(--pad))}
+  .wrap,header.site,footer.site{padding-left:var(--edge);padding-right:var(--edge)}
   header.site{padding-top:calc(var(--top) - .34em);font-size:var(--small)}
   body{font-size:max(20px,calc(1.55*var(--u)))} .title{font-size:max(23px,calc(1.86*var(--u)))} .label{font-size:max(27px,calc(1.4*var(--u) + 15.5px));margin-bottom:26px}
   .two{display:grid;grid-template-columns:minmax(0,1fr) var(--ph);column-gap:var(--pad)}
@@ -102,8 +104,8 @@ footer.site{margin:72px var(--pad) 0;padding:20px 0 28px;color:var(--muted)} foo
   section.wrap{padding-top:max(72px,calc(8*var(--u)))} section.intro{padding-top:max(36px,min(calc(4.4*var(--u)),6.2vh))} .intro p+div p{margin-top:0} .intro>p{max-width:27em} .row+.row{margin-top:34px}
   .end{display:grid;grid-template-columns:auto auto;align-items:end} .end .talks{grid-area:1/1/2/3;margin:0 0 64px} .end .talk{width:var(--mid);margin-left:var(--in)} .end picture{grid-area:1/1} .cat{margin:0 0 calc(var(--cat)*-.3683) calc(var(--edge)*-1)} .cat.b{display:block;grid-area:1/2;z-index:0;width:calc(var(--cat)*.7608);justify-self:end;margin:0 calc(var(--edge)*-1) calc(var(--cat)*-.021) 0}
   .home footer.site::before{left:0;width:calc(var(--cat)*.291)} .home footer.site::after{left:calc(var(--cat)*.684);width:calc(var(--cat)*.082)}
-  .home footer.site{min-height:calc(var(--cat)*.36 + 28px)} .home footer.site div{width:var(--mid);margin:0 0 0 var(--in);justify-content:flex-start}
-  footer.site{margin-left:var(--edge);margin-right:var(--edge)} footer.site span{display:inline-block} footer.site div{display:flex;justify-content:space-between;flex-wrap:wrap;gap:2px 32px}
+  footer.site{min-height:calc(var(--cat)*.36 + 28px)}
+  footer.site span{display:inline-block} footer.site div{display:flex;flex-wrap:wrap;gap:2px 32px;width:var(--mid);margin-left:var(--in)}
   .sub{--big:max(52px,calc(5.2*var(--u)))} .sub main{padding-top:calc(var(--top) + 66px)}
 }
 /* small tablets and narrow windows: a little more of the width for the photo */
@@ -287,7 +289,7 @@ function renderResearch() {
   ];
 
   const wpRow = (p, i) => row(setTitle(p.title), `<span class="who">${linkAuthors(p.authors)}</span>${p.talks ? `<button type="button" class="toggle" aria-expanded="false" aria-controls="talks-${i}" onclick="toggleTalks(this)">${p.talks.length} talks</button><div class="places" id="talks-${i}" hidden>${p.talks.map(t => `<div>${t.url ? `<a href="${t.url}" target="_blank" rel="noopener">${t.name}</a>` : t.name}, ${t.year}${t.by ? ` (${t.by})` : ''}${t.scheduled ? ' (scheduled)' : ''}</div>`).join('')}</div>` : ''}`);
-  return `<h1 class="wrap head">Research</h1>${part('Publications', publications.map(pubRow))}${part('Working papers', workingPapers.map(wpRow))}${part('Work in progress', inProgress.map(wpRow))}`;
+  return `<h1 class="wrap head">Research</h1>${part('Publications', publications.map(pubRow))}${part('Working papers', workingPapers.map(wpRow))}${part('Work in progress', inProgress.map(wpRow))}<img class="lie" src="cat-3.webp" alt="A silver cat asleep on the line, one paw hanging over it" loading="lazy" width="760" height="565">`;
 }
 
 function renderTeaching() {
@@ -306,7 +308,7 @@ function renderTeaching() {
   ];
 
   const course = (t) => row(setTitle(t.title), `${t.place}, <span class="name">${t.term}</span>`);
-  return `<h1 class="wrap head">Teaching</h1>${part('Teaching assistant', ta.map(course))}${part('Invited lectures', lectures.map(course))}${part('Thesis supervision', theses.map(t => row(t.level, t.names.map(n => `<span class="name">${n}</span>`).join(', '))))}`;
+  return `<h1 class="wrap head">Teaching</h1>${part('Teaching assistant', ta.map(course))}${part('Invited lectures', lectures.map(course))}${part('Thesis supervision', theses.map(t => row(t.level, t.names.map(n => `<span class="name">${n}</span>`).join(', '))))}<img class="lie l" src="cat-4.webp" alt="A brown cat lying on the line and looking at the page" loading="lazy" width="760" height="504">`;
 }
 
 // Working papers: show or hide the conferences a paper was presented at.
