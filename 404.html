@@ -5,21 +5,53 @@
 <title>Page not found · Yu Pan</title>
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <meta name="robots" content="noindex" />
+<link rel="icon" type="image/x-icon" href="/favicon.ico" />
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;1,6..72,400&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+
+<!-- Same look as index.html: its sizes, menu, headline and last line, with the two cats from the home page.
+     All addresses start with a slash, because this page is shown for any wrong address, however deep -->
 <style>
-  body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: #FAF9F7; color: #1A1917; font-family: "Iowan Old Style", Georgia, serif; text-align: center; }
-  .k { font-family: "Helvetica Neue", Arial, sans-serif; font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: #6B6862; margin-bottom: 18px; }
-  h1 { font-size: 96px; font-weight: 400; margin: 0 0 8px; letter-spacing: -0.02em; color: #1A1917; }
-  p { font-size: 18px; margin: 6px 0; }
-  a { color: #1A1917; }
+:root{
+  --ink:#141414; --muted:#6A6A6A; --hair:rgba(0,0,0,.18);
+  --pad:min(20px,4.9vw); --edge:var(--pad); --small:15px; --cat:min(70vw,310px); --big:calc((100vw - 2*var(--pad))/8.96);
+  --serif:"Newsreader",Georgia,"Times New Roman",serif; --sans:"Inter","Helvetica Neue",Arial,sans-serif;
+}
+*{box-sizing:border-box} html,body{margin:0;background:#fff;color:var(--ink)}
+body{display:flex;flex-direction:column;min-height:100vh;overflow-x:hidden;font:400 clamp(18px,4.7vw,19px)/1.46 var(--serif);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;-webkit-text-size-adjust:100%}
+a{color:inherit;text-decoration:none} h1,p{margin:0;font-weight:inherit;font-size:inherit}
+header.site{display:flex;gap:26px;padding:14px var(--edge);font:500 15px/1.4 var(--sans)} header.site nav{display:flex;gap:26px} header.site a{white-space:nowrap;padding:11px 0;margin:-11px 0} header.site nav a{color:var(--muted)}
+main{flex:1;display:flex;flex-direction:column;padding:44px var(--edge) 0}
+.head{font-weight:300;font-size:var(--big);line-height:1.04;letter-spacing:-.02em;font-variation-settings:"opsz" 72;margin:0 0 .5em -.03em}
+.links{font:500 var(--small)/1.5 var(--sans);letter-spacing:-.003em;margin:22px 0 64px} .links a{border-bottom:1px solid var(--hair)}
+.cat{position:relative;z-index:2;display:block;width:var(--cat);height:auto;margin:auto 0 calc(var(--cat)*-.2238) auto}
+footer.site{position:relative;min-height:calc(var(--cat)*.2238 + 28px);padding:20px var(--edge) 28px;font:400 var(--small)/1.5 var(--sans);letter-spacing:-.003em;color:var(--muted);background:#fff;border-top:1px solid var(--ink)} footer.site span{display:block} .links a,footer.site a{position:relative} .links a::before,footer.site a::before{content:"";position:absolute;inset:-11px -9px}
+/* only a paw and the tail hang over the last line, so it is drawn once more in front of the rest */
+footer.site::before,footer.site::after{content:"";position:absolute;z-index:3;top:-1px;height:6px;background:#fff;border-top:1px solid var(--ink)}
+footer.site::before{right:calc(var(--edge) + var(--cat)*.41);width:calc(var(--cat)*.59)} footer.site::after{right:calc(var(--edge) + var(--cat)*.138);width:calc(var(--cat)*.046)}
+@media(hover:hover){a:hover{text-decoration-line:underline;text-decoration-thickness:1px;text-underline-offset:.2em;border-color:transparent}}
+@media(max-width:385px){:root{--small:14px}}
+@media(min-width:700px){
+  :root{--u:min(1vw,calc(12.96px + .1vw),16.8px);--pad:max(28px,calc(4.6*var(--u)));--edge:calc((100vw - 100*var(--u))/2 + var(--pad));--small:max(15px,calc(.6*var(--u) + 7.5px));--cat:max(200px,min(calc(25.6*var(--u)),44vh));--big:max(52px,calc(5.2*var(--u)))}
+  body{font-size:max(20px,calc(1.55*var(--u)))} header.site{padding-top:calc(min(var(--pad),6.2vh) - .34em);font-size:var(--small)} main{padding-top:max(24px,min(calc(4*var(--u)),7vh))} .links{margin-bottom:0}
+  footer.site div{display:flex;flex-wrap:wrap;gap:2px 32px} footer.site span{display:inline-block}
+}
 </style>
 </head>
 <body>
-<div>
-  <div class="k">· Yu Pan · University of Zurich ·</div>
-  <h1>404</h1>
-  <p>This page does not exist.</p>
-  <p><a href="/">Return to the homepage</a></p>
-</div>
+
+<header class="site"><a href="/">Yu Pan</a><nav><a href="/#research">Research</a><a href="/#teaching">Teaching</a></nav></header>
+
+<main>
+  <h1 class="head">Page not found</h1>
+  <p>The link may be old or mistyped.</p>
+  <p class="links"><a href="/">Go to the home page</a></p>
+  <img class="cat" src="/cats-home.webp" alt="Two tabby cats, one silver and one brown" width="960" height="670">
+</main>
+
+<footer class="site"><div><p><span>Plattenstrasse 14,</span> <span>8032 Zürich, Switzerland</span></p><p><a href="mailto:yu.pan@business.uzh.ch">yu.pan@business.uzh.ch</a></p></div></footer>
+
 </body>
 </html>

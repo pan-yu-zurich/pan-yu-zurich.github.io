@@ -55,7 +55,7 @@ h1,h2,p{margin:0;font-weight:inherit;font-size:inherit}
 
 header.site{position:absolute;z-index:2;top:0;left:0;right:0;display:flex;gap:26px;padding:14px var(--pad);font:500 15px/1.4 var(--sans)}
 header.site nav{display:flex;gap:26px} header.site a{white-space:nowrap;padding:11px 0;margin:-11px 0}
-.home header.site>a{display:none} .sub header.site nav a{color:var(--muted)} .sub header.site nav a.active{color:var(--ink)}
+.home header.site>a{display:none} .sub header.site nav a{color:var(--muted)} .sub header.site nav a[aria-current]{color:var(--ink)}
 @media(hover:hover){header.site a:hover{text-decoration-line:underline;text-underline-offset:.3em;text-decoration-thickness:1px}}
 
 /* type: one light serif for reading, one sans for everything small */
@@ -64,14 +64,15 @@ header.site nav{display:flex;gap:26px} header.site a{white-space:nowrap;padding:
 .label{font-weight:300;font-size:28px;line-height:1.1;letter-spacing:-.018em;font-variation-settings:"opsz" 48;margin-bottom:22px}
 .links{display:flex;flex-wrap:wrap;gap:4px 22px;font-weight:500;margin-top:22px}
 .more{margin-top:34px}
-.links a,.toggle{border-bottom:1px solid var(--hair)}
-@media(hover:hover){.links a:hover,.toggle:hover,.meta a:hover,.talk a:hover,.title a:hover{text-decoration-line:underline;text-decoration-thickness:1px;text-underline-offset:.2em;border-color:transparent}}
+.links a,.toggle span{border-bottom:1px solid var(--hair)}
+.links a,.toggle,footer.site a{position:relative} .links a::before,.toggle::before,footer.site a::before{content:"";position:absolute;inset:-11px -9px} .toggle::before{top:-3px}
+@media(hover:hover){.links a:hover,.toggle:hover span,.meta a:hover,.talk a:hover,.title a:hover,footer.site a:hover{text-decoration-line:underline;text-decoration-thickness:1px;text-underline-offset:.2em;border-color:transparent}}
 .intro p{text-wrap:pretty} .intro p+p,.intro p+div p{margin-top:.75em}
 .title{font-size:clamp(20px,5.64vw,23px);line-height:1.2;letter-spacing:-.012em} .title span{display:inline-block;vertical-align:top;text-wrap:balance}
 .title i{font:400 .6em/1 var(--sans);color:var(--muted);margin-left:.35em;vertical-align:.35em}
 .meta{margin-top:7px;color:var(--muted)} .meta b,.meta .j{font-weight:400;color:var(--ink)} .meta .j,.meta .who{display:block} .meta .j{font:italic 400 1.2em/1.35 var(--serif);letter-spacing:0;text-wrap:balance} .meta .who a,.meta .who b,.name{white-space:nowrap}
-.toggle{font:inherit;color:var(--ink);background:none;border-width:0 0 1px;padding:0;cursor:pointer}
-.places{margin-top:8px}
+.toggle{font:inherit;color:var(--ink);background:none;border:0;padding:0;cursor:pointer} .toggle span{display:inline-block} .toggle::after{content:"+";content:"+"/"";margin-left:.4em;color:var(--muted)} .toggle[aria-expanded=true]::after{content:"−";content:"−"/""}
+.places{margin-top:6px} .places div{padding:4px 0;text-wrap:pretty}
 .talk{display:grid;grid-template-columns:4.2em 1fr;padding:7px 0} .talk time{color:var(--muted);white-space:nowrap;font-variant-numeric:tabular-nums} .talk b{display:inline-block;width:1.3em;font-weight:400} .talk span{text-wrap:balance} .talk span span{display:inline-block}
 
 /* page */
@@ -117,7 +118,7 @@ footer.site{position:relative;padding:20px var(--pad) 28px;color:var(--muted);ba
 /* small tablets and narrow windows: a little more of the width for the photo */
 @media(min-width:700px) and (max-width:999px){:root{--ph:max(280px,min(41vw,calc(100vh - 2*var(--top) - max(245px,17*var(--u)))))}}
 /* from here a paper needs two lines and a talk one */
-@media(min-width:1024px){.talk{padding:4px 0}}
+@media(min-width:1024px){.talk{padding:4px 0} .places{margin-top:8px} .places div{padding:0}}
 /* wide enough for the heading to stand beside the list, and for the short lists of Teaching to stand in two columns */
 @media(min-width:1240px){.end .label{position:absolute;margin:0}
   .cols{display:grid;grid-template:auto 1fr/50% 50%} .cols section.wrap:first-child{grid-row:1/3;padding-right:0} .cols section.wrap+section.wrap{grid-column:2;padding-left:0} .cols section.wrap:nth-child(2){padding-top:max(48px,calc(4.6*var(--u)))}}
@@ -130,7 +131,7 @@ footer.site{position:relative;padding:20px var(--pad) 28px;color:var(--muted);ba
 
 <main id="app"></main>
 
-<footer class="site"><div><p><span>Plattenstrasse 14,</span> <span>8032 Zürich, Switzerland</span></p><p>yu.pan@business.uzh.ch</p></div></footer>
+<footer class="site"><div><p><span>Plattenstrasse 14,</span> <span>8032 Zürich, Switzerland</span></p><p><a href="mailto:yu.pan@business.uzh.ch">yu.pan@business.uzh.ch</a></p></div></footer>
 
 <script>
 // ─────────── Data (verbatim from CV, unchanged) ───────────
@@ -210,7 +211,7 @@ function renderHome() {
     <img class="me" src="profile-1024.jpg" alt="Yu Pan" width="1024" height="1024">
     <h1 class="say">Yu&nbsp;Pan,<br>behavioral economist<br>of&nbsp;sport and&nbsp;<span class="ai">AI</span>.</h1>
   </div>
-  <section class="wrap two intro"><p>I am a postdoctoral researcher in the Department of Business Administration at the University of Zurich. I&nbsp;study bias and discrimination: <i>how the same performance can be judged differently depending on&nbsp;who delivers it</i>, and what changes when AI&nbsp;does the work. I&nbsp;use experiments, interviews, and&nbsp;observational&nbsp;data.</p><div>
+  <section class="wrap two intro"><p>I am a postdoctoral researcher in the Department of Business Administration at the University of Zurich. I&nbsp;study bias and discrimination: <i>how the same performance can be judged differently depending on&nbsp;who delivers&nbsp;it</i>, and what changes when AI&nbsp;does the work. I&nbsp;use experiments, interviews, and observational data.</p><div>
     <p>I earned my Ph.D. in Management and Economics from the University of Zurich in November 2024. Previously, I&nbsp;worked as a short-term consultant at the World Bank and as a research assistant at ETH Zurich.</p>
     <div class="links"><a href="https://scholar.google.com/citations?user=kzVe9IYAAAAJ&amp;hl=en&amp;oi=sra" target="_blank" rel="noopener">Google Scholar</a><a href="https://www.linkedin.com/in/pan-sports-econ" target="_blank" rel="noopener">LinkedIn</a><a href="mailto:yu.pan@business.uzh.ch">Email</a></div>
   </div></section>
@@ -225,10 +226,10 @@ function renderHome() {
       <div class="talk"><time><b>20</b> Nov</time><span><span>Beijing Foreign Studies University,</span> <span>International Business School Seminar</span></span></div>
       <div class="talk"><time><b>10</b> Nov</time><span><span>University of Lausanne,</span> <span>Institute of Sports Sciences Seminar</span></span></div>
       <div class="talk"><time><b>16</b> Sep</time><span><a href="https://www.easm2026.com/" target="_blank" rel="noopener">34th European Association for Sport Management Conference</a></span></div>
-      <div class="talk"><time><b>20</b> Aug</time><span><a href="https://www.crsa.uzh.ch/en/research/conferences/ESEA2026.html" target="_blank" rel="noopener">17th ESEA Conference on Sport Economics</a></span></div>
+      <div class="talk"><time><b>20</b> Aug</time><span><a href="https://www.crsa.uzh.ch/en/conferences/ESEA2026.html" target="_blank" rel="noopener">17th ESEA Conference on Sport Economics</a></span></div>
     </div>
-    <picture><source media="(min-width:700px)" srcset="cat-1.webp" width="670" height="775"><img class="cat" src="cats.webp" alt="Two tabby cats, one silver and one brown" width="960" height="670"></picture>
-    <img class="cat b" src="cat-2.webp" alt="" loading="lazy" width="509" height="511">
+    <picture><source media="(min-width:700px)" srcset="cat-home-left.webp" width="670" height="775"><img class="cat" src="cats-home.webp" alt="Two tabby cats, one silver and one brown" width="960" height="670"></picture>
+    <img class="cat b" src="cat-home-right.webp" alt="" loading="lazy" width="509" height="511">
   </section>`;
 }
 
@@ -243,7 +244,7 @@ function renderResearch() {
         { name: 'IEB IV Workshop on Public Policies', year: '2026', by: 'Miriam', url: 'https://ieb.ub.edu/en/event/iv-workshop-on-public-policies/' },
         { name: 'Unibo Political Economy Workshop', year: '2026', by: 'Luca', url: 'https://dse.unibo.it/en/agenda-events/event/@@allegato_evento/196f4889-f8a3-4769-9ab3-ed3a989984a9/Political%20Economy%20Workshop%20Jan%2016%20FINAL.pdf' },
         { name: 'KIZ Political Economy Workshop', year: '2025', by: 'Luca, poster', url: 'https://www.ifo.de/sites/default/files/2026-06/JB_2025_b.pdf' },
-        { name: 'WIP Seminar, Università Cattolica del Sacro Cuore', year: '2025', by: 'Luca', url: 'https://dipartimenti.unicatt.it/economia-finanza-notizie-wip-seminar-luca-bagnato-universita-di-milano' },
+        { name: 'WIP Seminar, Università Cattolica del Sacro Cuore', year: '2025', by: 'Luca', url: 'https://dipartimenti.unicatt.it/economia-e-finanza/it/news-ed-eventi/notizie/wip-seminar-luca-bagnato-universita-di-milano.html' },
         { name: 'Economics Workshop, University of Modena and Reggio Emilia', year: '2025', by: 'Luca', url: 'https://www.economia.unimore.it/en/research/workshops' },
         { name: 'IdEP Junior Seminar, Università della Svizzera italiana', year: '2025', by: 'Luca', url: 'https://www.eco.usi.ch/en/node/9903' },
         { name: 'Brown Bag Seminar, University of Milan', year: '2024', by: 'Luca', url: 'https://demm.unimi.it/en/events/brown-bag-seminar-luca-bagnato-universita-di-milano' },
@@ -296,16 +297,16 @@ function renderResearch() {
     },
   ];
 
-  const wpRow = (p, i) => row(setTitle(p.title), `<span class="who">${linkAuthors(p.authors)}</span>${p.talks ? `<button type="button" class="toggle" aria-expanded="false" aria-controls="talks-${i}" onclick="toggleTalks(this)">${p.talks.length} talks</button><div class="places" id="talks-${i}" hidden>${p.talks.map(t => `<div>${t.url ? `<a href="${t.url}" target="_blank" rel="noopener">${t.name}</a>` : t.name}, ${t.year}${t.by ? ` (${t.by})` : ''}${t.scheduled ? ' (scheduled)' : ''}</div>`).join('')}</div>` : ''}`);
+  const wpRow = (p, i) => row(setTitle(p.title), `<span class="who">${linkAuthors(p.authors)}</span>${p.talks ? `<button type="button" class="toggle" aria-expanded="false" aria-controls="talks-${i}" onclick="toggleTalks(this)"><span>${p.talks.length} ${p.talks.every(t => t.by) ? 'presentations by co-authors' : 'talks'}</span></button><div class="places" id="talks-${i}" hidden>${p.talks.map(t => `<div>${t.url ? `<a href="${t.url}" target="_blank" rel="noopener">${t.name}</a>` : t.name}, ${t.year}${t.by ? `&nbsp;(${t.by.replace(' ', '&nbsp;')})` : ''}${t.scheduled ? ' (scheduled)' : ''}</div>`).join('')}</div>` : ''}`);
   return `${masthead('Research', '<img class="paw" src="cat-research.webp" alt="A brown cat lying on the line, looking at the papers" width="680" height="692">')}${part('Publications', publications.map(pubRow))}${part('Working papers', workingPapers.map(wpRow))}${part('Work in progress', inProgress.map(wpRow))}`;
 }
 
 function renderTeaching() {
   const ta = [
-    { term: 'Fall 2025', title: 'AI in Service Industries', place: 'University of Zurich' },
     { term: 'Spring 2025 & 2026', title: 'Industrial Perspectives on Operations Management', place: 'University of Zurich' },
-    { term: 'Fall 2024', title: 'Services & Operations Management', place: 'University of Zurich' },
+    { term: 'Fall 2025', title: 'AI in Service Industries', place: 'University of Zurich' },
     { term: 'Fall 2024 & 2025', title: 'Quantitative Methods in Sports', place: 'University of Zurich' },
+    { term: 'Fall 2024', title: 'Services & Operations Management', place: 'University of Zurich' },
   ];
   const lectures = [
     { term: 'Spring & Fall 2025, Fall 2026', title: 'Current Socio-Economic Issues and Challenges in Sports', place: 'University of Lausanne' },
@@ -328,14 +329,24 @@ function toggleTalks(btn) {
 
 // ─────────── Router ───────────
 // Every page has its own address (#home, #research, #teaching), so the browser's Back button moves between pages.
+// A click on one of them first notes how far down the reader was, and Back returns to that place.
+const TITLES = { home: document.title, research: 'Research · Yu Pan', teaching: 'Teaching · Yu Pan' };
+document.addEventListener('click', e => {
+  if (!e.target.closest('a[href^="#"]')) return;
+  history.replaceState({ y: window.scrollY }, '');
+  history.scrollRestoration = 'manual';                    // on the way back go() does it, once the page is there again
+});
+
 let shown = false;
 function go(page) {
   const app = document.getElementById('app');
   const show = () => {
     document.documentElement.className = page === 'home' ? 'home' : 'sub';
     app.innerHTML = PAGES[page]();
-    document.querySelectorAll('header nav a').forEach(a => a.classList.toggle('active', a.dataset.nav === page));
-    window.scrollTo(0, 0);
+    document.title = TITLES[page];
+    document.querySelectorAll('header nav a').forEach(a => a.dataset.nav === page ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
+    window.scrollTo(0, (history.state || {}).y || 0);
+    history.scrollRestoration = 'auto';
     app.style.opacity = '1';
   };
   if (!shown) { shown = true; return show(); }
