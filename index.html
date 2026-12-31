@@ -131,7 +131,7 @@ footer.site{position:relative;padding:20px var(--pad) 28px;color:var(--muted);ba
 
 <main id="app"></main>
 
-<footer class="site"><div><p><span>Plattenstrasse 14,</span> <span>8032 Zürich, Switzerland</span></p><p><a href="mailto:yu.pan@business.uzh.ch">yu.pan@business.uzh.ch</a></p></div></footer>
+<footer class="site"><div><p><span>Plattenstrasse 14,</span> <span>8032 Zurich, Switzerland</span></p><p><a href="mailto:yu.pan@business.uzh.ch">yu.pan@business.uzh.ch</a></p></div></footer>
 
 <script>
 // ─────────── Data (verbatim from CV, unchanged) ───────────
@@ -241,7 +241,7 @@ function renderResearch() {
       talks: [
         { name: '17th Petralia Workshop', year: '2026', by: 'Miriam', url: 'https://wp.nyu.edu/petralia2026/program/' },
         { name: '4th Yale–UB Historical Political Economy Workshop', year: '2026', by: 'Miriam', url: 'https://web.ub.edu/en/web/departament-historia-economica/w/iv-yale-ub-historical-political-economy-workshop' },
-        { name: 'IEB IV Workshop on Public Policies', year: '2026', by: 'Miriam', url: 'https://ieb.ub.edu/en/event/iv-workshop-on-public-policies/' },
+        { name: '4th IEB Workshop on Public Policies', year: '2026', by: 'Miriam', url: 'https://ieb.ub.edu/en/event/iv-workshop-on-public-policies/' },
         { name: 'Unibo Political Economy Workshop', year: '2026', by: 'Luca', url: 'https://dse.unibo.it/en/agenda-events/event/@@allegato_evento/196f4889-f8a3-4769-9ab3-ed3a989984a9/Political%20Economy%20Workshop%20Jan%2016%20FINAL.pdf' },
         { name: 'KIZ Political Economy Workshop', year: '2025', by: 'Luca, poster', url: 'https://www.ifo.de/sites/default/files/2026-06/JB_2025_b.pdf' },
         { name: 'WIP Seminar, Università Cattolica del Sacro Cuore', year: '2025', by: 'Luca', url: 'https://dipartimenti.unicatt.it/economia-e-finanza/it/news-ed-eventi/notizie/wip-seminar-luca-bagnato-universita-di-milano.html' },
@@ -251,7 +251,7 @@ function renderResearch() {
         { name: 'Economic History Society Annual Conference', year: '2024', by: 'Luca', url: 'https://ehs.org.uk/conference/ehs-annual-conference-2024-provisional-programme/' },
         { name: '15th European Historical Economics Society Conference', year: '2023', by: 'Luca', url: 'https://www.wu.ac.at/fileadmin/wu/d/i/geschichte/Workshops_Fotos/2023_EHES/Webseite_Programmheft_2023_08_31.pdf' },
         { name: 'EEA-ESEM Congress', year: '2023', by: 'Luca', url: 'https://eea-esem-congresses.org/node/85503' },
-        { name: '2nd SASCA PhD Conference', year: '2022', by: 'Miriam', url: 'https://www.unive.it/web/fileadmin/user_upload/eventi/SasCa/doc/Programma_SASCA_2022.pdf' },
+        { name: '2nd SASCA Ph.D. Conference', year: '2022', by: 'Miriam', url: 'https://www.unive.it/web/fileadmin/user_upload/eventi/SasCa/doc/Programma_SASCA_2022.pdf' },
       ],
     },
     {
@@ -297,7 +297,7 @@ function renderResearch() {
     },
   ];
 
-  const wpRow = (p, i) => row(setTitle(p.title), `<span class="who">${linkAuthors(p.authors)}</span>${p.talks ? `<button type="button" class="toggle" aria-expanded="false" aria-controls="talks-${i}" onclick="toggleTalks(this)"><span>${p.talks.length} ${p.talks.every(t => t.by) ? 'presentations by co-authors' : 'talks'}</span></button><div class="places" id="talks-${i}" hidden>${p.talks.map(t => `<div>${t.url ? `<a href="${t.url}" target="_blank" rel="noopener">${t.name}</a>` : t.name}, ${t.year}${t.by ? `&nbsp;(${t.by.replace(' ', '&nbsp;')})` : ''}${t.scheduled ? ' (scheduled)' : ''}</div>`).join('')}</div>` : ''}`);
+  const wpRow = (p, i) => row(setTitle(p.title), `<span class="who">${linkAuthors(p.authors)}</span>${p.talks ? `<button type="button" class="toggle" aria-expanded="false" aria-controls="talks-${i}" onclick="toggleTalks(this)"><span>${p.talks.length} talks${p.talks.every(t => t.by) ? ' by co-authors' : ''}</span></button><div class="places" id="talks-${i}" hidden>${p.talks.map(t => `<div>${t.url ? `<a href="${t.url}" target="_blank" rel="noopener">${t.name}</a>` : t.name}, ${t.year}${t.by ? `&nbsp;(${t.by.replace(' ', '&nbsp;')})` : ''}${t.scheduled ? ' (scheduled)' : ''}</div>`).join('')}</div>` : ''}`);
   return `${masthead('Research', '<img class="paw" src="cat-research.webp" alt="A brown cat lying on the line, looking at the papers" width="680" height="692">')}${part('Publications', publications.map(pubRow))}${part('Working papers', workingPapers.map(wpRow))}${part('Work in progress', inProgress.map(wpRow))}`;
 }
 
