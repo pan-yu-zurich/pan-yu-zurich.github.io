@@ -66,10 +66,10 @@ header.site nav{display:flex;gap:26px} header.site a{white-space:nowrap;padding:
 .more{margin-top:34px}
 .links a,.toggle span{border-bottom:1px solid var(--hair)}
 .links a,.toggle,footer.site a{position:relative} .links a::before,.toggle::before,footer.site a::before{content:"";position:absolute;inset:-11px -9px} .toggle::before{top:-3px}
-@media(hover:hover){.links a:hover,.toggle:hover span,.meta a:hover,.talk a:hover,.title a:hover,footer.site a:hover{text-decoration-line:underline;text-decoration-thickness:1px;text-underline-offset:.2em;border-color:transparent}}
+@media(hover:hover){.links a:hover,.toggle:hover span,.meta a:hover,.talk a:hover,.talk a:hover span,.title a:hover,.title a:hover span,footer.site a:hover{text-decoration-line:underline;text-decoration-thickness:1px;text-underline-offset:.2em;border-color:transparent}}
 .intro p{text-wrap:pretty} .intro p+p,.intro p+div p{margin-top:.75em}
 .title{font-size:clamp(20px,5.64vw,23px);line-height:1.2;letter-spacing:-.012em} .title span{display:inline-block;vertical-align:top;text-wrap:balance}
-.title i{font:400 .6em/1 var(--sans);color:var(--muted);margin-left:.35em;vertical-align:.35em}
+.title i{font:400 .6em/1 var(--sans);color:var(--muted);vertical-align:.35em}
 .meta{margin-top:7px;color:var(--muted)} .meta b,.meta .j{font-weight:400;color:var(--ink)} .meta .j,.meta .who{display:block} .meta .j{font:italic 400 1.2em/1.35 var(--serif);letter-spacing:0;text-wrap:balance} .meta .who a,.meta .who b,.name{white-space:nowrap}
 .toggle{font:inherit;color:var(--ink);background:none;border:0;padding:0;cursor:pointer} .toggle span{display:inline-block} .toggle::after{content:"+";content:"+"/"";margin-left:.4em;color:var(--muted)} .toggle[aria-expanded=true]::after{content:"−";content:"−"/""}
 .places{margin-top:6px} .places div{padding:4px 0;text-wrap:pretty}
@@ -80,7 +80,8 @@ section.wrap{padding-top:64px} .row+.row{margin-top:30px}
 .sub main{padding-bottom:64px} .sub section.wrap:first-of-type{padding-top:44px}
 footer.site span{display:block}
 .me{width:var(--ph);height:var(--ph)}
-/* phones: the two cats together above the address. Wider windows: one at each edge, the talks between them.
+/* phones: the two cats together above the address. Wider windows: one at each edge, the talks between them
+   (the left cat's box reaches over the talks, so it lets clicks through to their links).
    They sit behind the last line; only a paw and the tail hang over it, so the line is drawn once more in front of the rest */
 .end .talks{margin-bottom:52px}
 .cat{position:relative;z-index:2;height:auto;width:var(--cat);margin:0 0 calc(var(--cat)*-.2238) auto} .cat.b{display:none}
@@ -108,7 +109,7 @@ footer.site{position:relative;padding:20px var(--pad) 28px;color:var(--muted);ba
   .two{display:grid;grid-template-columns:minmax(0,1fr) var(--ph);column-gap:var(--pad)}
   .hero{position:relative;height:var(--ph);margin:var(--top) var(--edge) 0} .me{position:absolute;top:0;right:0} .say{position:absolute;left:0;bottom:-.291em;white-space:nowrap}
   section.wrap{padding-top:max(72px,calc(8*var(--u)))} section.intro{padding-top:max(36px,min(calc(4.4*var(--u)),6.2vh))} .intro p+div p{margin-top:0} .intro>p{max-width:27em} .row+.row{margin-top:34px}
-  .end{display:grid;grid-template-columns:auto auto;align-items:end} .end .talks{grid-area:1/1/2/3;margin:0 0 64px} .end .talk{width:var(--mid);margin-left:var(--in)} .end picture{grid-area:1/1} .cat{margin:0 0 calc(var(--cat)*-.3683) calc(var(--edge)*-1)} .cat.b{display:block;grid-area:1/2;z-index:0;width:calc(var(--cat)*.7608);justify-self:end;margin:0 calc(var(--edge)*-1) calc(var(--cat)*-.021) 0}
+  .end{display:grid;grid-template-columns:auto auto;align-items:end} .end .talks{grid-area:1/1/2/3;margin:0 0 64px} .end .talk{width:var(--mid);margin-left:var(--in)} .end picture{grid-area:1/1;pointer-events:none} .cat{margin:0 0 calc(var(--cat)*-.3683) calc(var(--edge)*-1)} .cat.b{display:block;grid-area:1/2;z-index:0;width:calc(var(--cat)*.7608);justify-self:end;margin:0 calc(var(--edge)*-1) calc(var(--cat)*-.021) 0}
   .home footer.site::before{left:0;width:calc(var(--cat)*.291)} .home footer.site::after{left:calc(var(--cat)*.684);width:calc(var(--cat)*.082)}
   footer.site{min-height:calc(var(--cat)*.36 + 28px)}
   footer.site span{display:inline-block} footer.site div{display:flex;flex-wrap:wrap;gap:2px 32px;width:var(--mid);margin-left:var(--in)}
@@ -202,7 +203,7 @@ const linkAuthors = (authorsStr) => authorsStr.split(',').map(raw => {
 const row = (title, meta) => `<div class="row"><div class="title">${title}</div><div class="meta">${meta}</div></div>`;
 const masthead = (title, cat) => `<div class="wrap top"><h1 class="head">${title}</h1>${cat}</div>`;
 const part = (label, rows) => `<section class="wrap"><h2 class="label">${label}</h2>${rows.join('')}</section>`;
-const pubRow = (p) => row(`<a href="${p.link}" target="_blank" rel="noopener">${setTitle(p.title).replace(/<\/span>$/, '<i>↗</i></span>')}</a>`,
+const pubRow = (p) => row(`<a href="${p.link}" target="_blank" rel="noopener">${setTitle(p.title).replace(/<\/span>$/, '<i>&nbsp;↗</i></span>')}</a>`,
   `<span class="j">${p.venue}, ${p.year}</span><span class="who">${linkAuthors(p.authors)}</span>`);
 
 function renderHome() {
@@ -221,10 +222,10 @@ function renderHome() {
   <section class="wrap end">
     <div class="talks"><h2 class="label">Recent talks, 2026</h2>
       <div class="talk"><time><b>25</b> Nov</time><span><span>Peking University, School of Economics,</span> <span>Digital Economy Workshop</span></span></div>
-      <div class="talk"><time><b>22</b> Nov</time><span><span>China Young Economists Forum,</span> <span>Central University of Finance and Economics</span></span></div>
+      <div class="talk"><time><b>22</b> Nov</time><span><a href="https://econ.cufe.edu.cn/info/1023/9522.htm" target="_blank" rel="noopener"><span>China Young Economists Forum,</span> <span>Central University of Finance and Economics</span></a></span></div>
       <div class="talk"><time><b>21</b> Nov</time><span><span>6th Camphor Sports Economics Forum,</span> <span>Beijing Sport University</span></span></div>
       <div class="talk"><time><b>20</b> Nov</time><span><span>Beijing Foreign Studies University,</span> <span>International Business School Seminar</span></span></div>
-      <div class="talk"><time><b>10</b> Nov</time><span><span>University of Lausanne,</span> <span>Institute of Sports Sciences Seminar</span></span></div>
+      <div class="talk"><time><b>10</b> Nov</time><span><a href="https://www.unil.ch/events/en/1793111055263" target="_blank" rel="noopener"><span>University of Lausanne,</span> <span>Institute of Sports Sciences Seminar</span></a></span></div>
       <div class="talk"><time><b>16</b> Sep</time><span><a href="https://www.easm2026.com/" target="_blank" rel="noopener">34th European Association for Sport Management Conference</a></span></div>
       <div class="talk"><time><b>20</b> Aug</time><span><a href="https://www.crsa.uzh.ch/en/conferences/ESEA2026.html" target="_blank" rel="noopener">17th ESEA Conference on Sport Economics</a></span></div>
     </div>
@@ -244,10 +245,10 @@ function renderResearch() {
         { name: '4th IEB Workshop on Public Policies', year: '2026', by: 'Miriam', url: 'https://ieb.ub.edu/en/event/iv-workshop-on-public-policies/' },
         { name: 'Unibo Political Economy Workshop', year: '2026', by: 'Luca', url: 'https://dse.unibo.it/en/agenda-events/event/@@allegato_evento/196f4889-f8a3-4769-9ab3-ed3a989984a9/Political%20Economy%20Workshop%20Jan%2016%20FINAL.pdf' },
         { name: 'KIZ Political Economy Workshop', year: '2025', by: 'Luca, poster', url: 'https://www.ifo.de/sites/default/files/2026-06/JB_2025_b.pdf' },
-        { name: 'WIP Seminar, Università Cattolica del Sacro Cuore', year: '2025', by: 'Luca', url: 'https://dipartimenti.unicatt.it/economia-e-finanza/it/news-ed-eventi/notizie/wip-seminar-luca-bagnato-universita-di-milano.html' },
-        { name: 'Economics Workshop, University of Modena and Reggio Emilia', year: '2025', by: 'Luca', url: 'https://www.economia.unimore.it/en/research/workshops' },
-        { name: 'IdEP Junior Seminar, Università della Svizzera italiana', year: '2025', by: 'Luca', url: 'https://www.eco.usi.ch/en/node/9903' },
-        { name: 'Brown Bag Seminar, University of Milan', year: '2024', by: 'Luca', url: 'https://demm.unimi.it/en/events/brown-bag-seminar-luca-bagnato-universita-di-milano' },
+        { name: 'Università Cattolica del Sacro Cuore, WIP Seminar', year: '2025', by: 'Luca', url: 'https://dipartimenti.unicatt.it/economia-e-finanza/it/news-ed-eventi/notizie/wip-seminar-luca-bagnato-universita-di-milano.html' },
+        { name: 'University of Modena and Reggio Emilia, Economics Workshop', year: '2025', by: 'Luca', url: 'https://www.economia.unimore.it/en/research/workshops' },
+        { name: 'Università della Svizzera italiana, IdEP Junior Seminar', year: '2025', by: 'Luca', url: 'https://www.eco.usi.ch/en/node/9903' },
+        { name: 'University of Milan, Brown Bag Seminar', year: '2024', by: 'Luca', url: 'https://demm.unimi.it/en/events/brown-bag-seminar-luca-bagnato-universita-di-milano' },
         { name: 'Economic History Society Annual Conference', year: '2024', by: 'Luca', url: 'https://ehs.org.uk/conference/ehs-annual-conference-2024-provisional-programme/' },
         { name: '15th European Historical Economics Society Conference', year: '2023', by: 'Luca', url: 'https://www.wu.ac.at/fileadmin/wu/d/i/geschichte/Workshops_Fotos/2023_EHES/Webseite_Programmheft_2023_08_31.pdf' },
         { name: 'EEA-ESEM Congress', year: '2023', by: 'Luca', url: 'https://eea-esem-congresses.org/node/85503' },
@@ -268,7 +269,7 @@ function renderResearch() {
       title: 'Why Does Imported Talent Hold the Central&nbsp;Roles in China, but Not in Japan or Korea?',
       authors: 'Yu Pan, Marco Henriques Pereira',
       talks: [
-        { name: 'China Young Economists Forum, Central University of Finance and Economics', year: '2026' },
+        { name: 'China Young Economists Forum, Central University of Finance and Economics', year: '2026', url: 'https://econ.cufe.edu.cn/info/1023/9522.htm' },
         { name: '6th Camphor Sports Economics Forum, Beijing Sport University', year: '2026' },
         { name: 'AMD Publishing and Paper Development Workshop', year: '2025', url: 'https://www.aom.org/event/amd-publishing-and-paper-development-workshop-zurich-switzerland/' },
         { name: '16th ESEA Conference on Sport Economics', year: '2025', url: 'https://www.uibk.ac.at/media/filer_public/c2/29/c229fe28-dbdb-4b6b-8696-0441d0f83bf5/esea_innsbruck_2025_book_of_abstract.pdf' },
